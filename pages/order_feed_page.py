@@ -1,0 +1,9 @@
+import allure
+from pages.base_page import BasePage
+from locators.order_feed_locators import OrderFeedLocators
+
+class OrderFeedPage(BasePage):
+
+    @allure.step('Проверяем отобразилась ли страница Лента заказов')
+    def check_order_feed_header(self):
+        return self.element_dispalyed(OrderFeedLocators.ORDER_FEED_HEADER)
