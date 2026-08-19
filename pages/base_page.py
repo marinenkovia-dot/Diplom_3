@@ -23,3 +23,6 @@ class BasePage:
             return True
         except:
             return False
+
+    def find_element(self, locator):
+        return self.wait.until(EC.presence_of_element_located(locator))

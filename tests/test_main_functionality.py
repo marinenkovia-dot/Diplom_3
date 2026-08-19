@@ -42,3 +42,13 @@ class TestMainFunctionality:
         main_page.click_ingredient()
         main_page.click_close_ingredient_detail_window()
         assert main_page.ingredient_detail_window_closed()
+
+    @allure.title('Увеличение счётчика ингредиента при добавлении в заказ')
+    @allure.description('После перетаскивания ингредиента в корзину его счётчик увеличивается')
+    def test_ingredient_counter_increment(self, driver):
+        main_page = MainPage(driver)
+        main_page.open()
+        counter_before = main_page.get_ingredient_counter()
+        main_page.add_ingredient_to_order()
+        counter_after = main_page.get_ingredient_counter()
+        assert counter_after > counter_before

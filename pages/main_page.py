@@ -1,4 +1,4 @@
-#from selenium.webdriver.common.action_chains import ActionChains
+from selenium.webdriver.common.action_chains import ActionChains
 import allure
 from locators.main_page_locators import MainPageLocators
 from pages.base_page import BasePage
@@ -36,4 +36,17 @@ class MainPage(BasePage):
     @allure.step('Проверяем что окно деталей ингредиента закрылось')
     def ingredient_detail_window_closed(self):
         return self.element_present(MainPageLocators.INGREDIENT_DETAIL_WINDOW)
-    
+
+    def add_ingredient_to_order(self):
+        """Перетаскивание ингредиента в корзину."""
+
+        source_element = self.find_element(MainPageLocators.INGREDIENT_BUTTON)
+       
+        target_element = self.find_element(MainPageLocators.BASKET_AREA)
+        actions = ActionChains(self.driver)
+        actions.drag_and_drop(source_element, target_element).perform()
+
+    def get_ingredient_counter(self):
+        counter_element = self.find_element(MainPageLocators.INGREDIENT_COUNTER)
+        return int(counter_element.text) if counter_element.text else 0
+  
