@@ -7,3 +7,4 @@ class MainPageLocators:
     ORDER_FEED_BUTTON = By.XPATH, "//p[contains(@class, 'AppHeader_header__linkText') and text()='Лента Заказов']"
     INGREDIENT_BUTTON = By.XPATH, "//p[contains(@class, 'BurgerIngredient_ingredient__text') and text()='Флюоресцентная булка R2-D3']"
     INGREDIENT_DETAIL_WINDOW = By.XPATH, "//p[contains(@class, 'text text_type_main-medium mb-8') and text()='Флюоресцентная булка R2-D3']"
+    BTN_CLOSE_INGREDIENT_DETAIL_WINDOW = By.XPATH, "//button[contains(@class, 'close')]"

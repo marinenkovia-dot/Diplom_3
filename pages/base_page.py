@@ -16,3 +16,10 @@ class BasePage:
 
     def element_dispalyed(self, locator):
         return self.wait.until(EC.visibility_of_element_located(locator))
+
+    def element_present(self, locator):
+        try:
+            self.wait.until(EC.invisibility_of_element_located(locator))
+            return True
+        except:
+            return False

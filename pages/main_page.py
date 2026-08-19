@@ -28,4 +28,12 @@ class MainPage(BasePage):
     @allure.step('Ждём отображения окна с деталями ингредиента')
     def check_ingredient_detail_window(self):
         return self.element_dispalyed(MainPageLocators.INGREDIENT_DETAIL_WINDOW)
+
+    @allure.step('Кликаем на крестик закрытия окна деталей ингредиента')
+    def click_close_ingredient_detail_window(self):
+        self.click(MainPageLocators.BTN_CLOSE_INGREDIENT_DETAIL_WINDOW)
+
+    @allure.step('Проверяем что окно деталей ингредиента закрылось')
+    def ingredient_detail_window_closed(self):
+        return self.element_present(MainPageLocators.INGREDIENT_DETAIL_WINDOW)
     

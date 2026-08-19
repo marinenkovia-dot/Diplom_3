@@ -12,9 +12,7 @@ class TestMainFunctionality:
     def test_constructor_navigation(self, driver):
         main_page = MainPage(driver)
         main_page.open()
-        # Кликаем на Линый кабинет
         main_page.click_personal_cabinet_btn()
-        # Возвращаемся через клик на Конструктор
         main_page.click_constructor_button()
         container_show = main_page.check_container_constructor()
         assert container_show.is_displayed()
@@ -35,3 +33,12 @@ class TestMainFunctionality:
         main_page.open()
         main_page.click_ingredient()
         assert main_page.check_ingredient_detail_window().is_displayed()
+
+    @allure.title('Закрытие всплывающего окна деталей ингредиента кликом по крестику')
+    @allure.description('Окно с деталями ингредиента закрывается при нажатии на крестик')
+    def test_ingredient_detail_window_close(self, driver):
+        main_page = MainPage(driver)
+        main_page.open()
+        main_page.click_ingredient()
+        main_page.click_close_ingredient_detail_window()
+        assert main_page.ingredient_detail_window_closed()
