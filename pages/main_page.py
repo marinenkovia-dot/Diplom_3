@@ -13,10 +13,19 @@ class MainPage(BasePage):
     def click_constructor_button(self):
         self.click(MainPageLocators.BTN_CONSTRUCTOR)
 
-    @allure.step('Проверяем отобразился ли Конструктор')
+    @allure.step('Ждём отображения контейнера Конструктор')
     def check_container_constructor(self):
         return self.element_dispalyed(MainPageLocators.CONTAINER_CONSTRUCTOR)
 
     @allure.step('Кликаем на Лента заказов')
     def click_order_feed_button(self):
         self.click(MainPageLocators.ORDER_FEED_BUTTON)
+
+    @allure.step('Кликаем по игредиенту')
+    def click_ingredient(self):
+        self.click(MainPageLocators.INGREDIENT_BUTTON)
+
+    @allure.step('Ждём отображения окна с деталями ингредиента')
+    def check_ingredient_detail_window(self):
+        return self.element_dispalyed(MainPageLocators.INGREDIENT_DETAIL_WINDOW)
+    
