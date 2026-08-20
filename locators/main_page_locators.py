@@ -8,7 +8,11 @@ class MainPageLocators:
     # Кнопка Лента заказов
     ORDER_FEED_BUTTON = By.XPATH, "//p[contains(@class, 'AppHeader_header__linkText') and text()='Лента Заказов']"
     # Кнопка оформления заказа
-    ORDER_BUTTON = (By.XPATH, "//button[text()='Оформить заказ']")
+    ORDER_BUTTON = By.XPATH, "//button[text()='Оформить заказ']"
+    # Номер заказа
+    ORDER_NUMBER = By.XPATH, "//h2[contains(@class, 'Modal_modal__title')]"
+    # Закрытие окна заказа
+    CLOSE_BUTTON = By.XPATH, "//button[contains(@class, 'close')]"
     
     # Кнопка Конструктор
     BTN_CONSTRUCTOR = By.XPATH, "//p[text()='Конструктор']"

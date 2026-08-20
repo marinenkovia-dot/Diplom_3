@@ -103,9 +103,9 @@ class MainPage(BasePage):
 
     @allure.step('Получаем номер заказа')
     def get_order_number_from_window(self):
-        self.wait.until(lambda driver: self.find_element(OrderFeedLocators.ORDER_NUMBER).text != '9999' )
-        return self.get_text(OrderFeedLocators.ORDER_NUMBER)
+        self.wait.until(lambda driver: self.find_element(MainPageLocators.ORDER_NUMBER).text != '9999' )
+        return self.get_text(MainPageLocators.ORDER_NUMBER)
 
     @allure.step('Закрываем окно заказа')
     def close_order_window(self):
-        self.click(OrderFeedLocators.CLOSE_BUTTON)
+        self.click(MainPageLocators.CLOSE_BUTTON)

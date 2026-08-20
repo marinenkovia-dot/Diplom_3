@@ -15,3 +15,11 @@ class OrderFeedPage(BasePage):
     @allure.step('Получаем колличество выполненых заказов за сегодня')
     def get_today_counter(self):
         return int(self.get_text(OrderFeedLocators.TODAY_COUNTER))
+
+    @allure.step('Прооверяем заказ в статусе В работе')
+    def order_number_in_progress(self, order_number):
+        order_elements = self.find_elements(OrderFeedLocators.IN_PROGRESS_ORDER)
+        for element in order_elements:
+            if order_number in element.text:
+                return True
+        return False

@@ -41,3 +41,17 @@ class TestOrderFeed:
         main_page.click_order_feed_button()
         today_after = order_feed_page.get_today_counter()
         assert today_after == today_before + 1
+
+    @allure.title('Появление номера заказа в разделе «В работе»')
+    @allure.description('Номер только что созданного заказа отображается в списке «В работе»')
+    def test_order_number_in_progress(self, driver, login):
+        main_page = login
+        order_feed_page = OrderFeedPage(driver)
+
+        main_page.add_ingredient_to_order()
+        main_page.click_order_button()
+        order_number = main_page.get_order_number_from_window()
+        main_page.close_order_window()
+
+        main_page.click_order_feed_button()
+        assert order_feed_page.order_number_in_progress(order_number)

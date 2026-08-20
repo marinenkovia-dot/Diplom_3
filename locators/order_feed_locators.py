@@ -1,12 +1,11 @@
 from selenium.webdriver.common.by import By
 
 class OrderFeedLocators:
+    # Заголовок Лента заказов
     ORDER_FEED_HEADER = By.XPATH, "//h1[text()='Лента заказов']"
-
+    # Выполнено заказов за всё время
     TOTAL_COUNTER = By.XPATH, "//p[text()='Выполнено за все время:']/parent::div//p[contains(@class, 'text_type_digits-large')]"
-
-    ORDER_NUMBER = By.XPATH, "//h2[contains(@class, 'Modal_modal__title')]"
-
-    CLOSE_BUTTON = By.XPATH, "//button[contains(@class, 'close')]"
-
+    # Выполнено за сегодня
     TODAY_COUNTER = By.XPATH, "//p[text()='Выполнено за сегодня:']/parent::div//p[contains(@class, 'text_type_digits-large')]"
+    # Статус В рабте
+    IN_PROGRESS_ORDER = By.XPATH, "//ul[contains(@class, 'OrderFeed_orderListReady')]//li[contains(@class, 'text_type_digits-default')]"
