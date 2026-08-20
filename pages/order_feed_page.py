@@ -8,5 +8,10 @@ class OrderFeedPage(BasePage):
     def check_order_feed_header(self):
         return self.element_dispalyed(OrderFeedLocators.ORDER_FEED_HEADER)
 
+    @allure.step('Получаем колличество выполненных заказов за всё время')
     def get_total_counter(self):
         return int(self.get_text(OrderFeedLocators.TOTAL_COUNTER))
+
+    @allure.step('Получаем колличество выполненых заказов за сегодня')
+    def get_today_counter(self):
+        return int(self.get_text(OrderFeedLocators.TODAY_COUNTER))
