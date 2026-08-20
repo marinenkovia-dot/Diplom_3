@@ -1,6 +1,4 @@
 import allure
-import pytest
-import time
 from pages.main_page import MainPage
 from pages.order_feed_page import OrderFeedPage
 

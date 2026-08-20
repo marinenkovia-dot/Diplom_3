@@ -37,14 +37,60 @@ class MainPage(BasePage):
     def ingredient_detail_window_closed(self):
         return self.element_present(MainPageLocators.INGREDIENT_DETAIL_WINDOW)
 
+    @allure.step('Перетаскиваем ингредиент в корзину')
     def add_ingredient_to_order(self):
-        """Перетаскивание ингредиента в корзину."""
-
         source_element = self.find_element(MainPageLocators.INGREDIENT_BUTTON)
-       
         target_element = self.find_element(MainPageLocators.BASKET_AREA)
-        actions = ActionChains(self.driver)
-        actions.drag_and_drop(source_element, target_element).perform()
+
+        script = """
+        var source = arguments[0];
+        var target = arguments[1];
+        
+        var sourceRect = source.getBoundingClientRect();
+        var targetRect = target.getBoundingClientRect();
+        
+        var clientX = sourceRect.left + sourceRect.width / 2;
+        var clientY = sourceRect.top + sourceRect.height / 2;
+        
+        // Создаём DataTransfer
+        var dt = new DataTransfer();
+        
+        // dragstart на источнике
+        var dragStartEvent = new DragEvent('dragstart', {
+            bubbles: true, cancelable: true,
+            clientX: clientX, clientY: clientY,
+            dataTransfer: dt
+        });
+        source.dispatchEvent(dragStartEvent);
+        
+        // dragover на цели (нужен, чтобы drop не был отменён)
+        var targetClientX = targetRect.left + targetRect.width / 2;
+        var targetClientY = targetRect.top + targetRect.height / 2;
+        
+        var dragOverEvent = new DragEvent('dragover', {
+            bubbles: true, cancelable: true,
+            clientX: targetClientX, clientY: targetClientY,
+            dataTransfer: dt
+        });
+        target.dispatchEvent(dragOverEvent);
+        
+        // drop на цели
+        var dropEvent = new DragEvent('drop', {
+            bubbles: true, cancelable: true,
+            clientX: targetClientX, clientY: targetClientY,
+            dataTransfer: dt
+        });
+        target.dispatchEvent(dropEvent);
+        
+        // dragend на источнике
+        var dragEndEvent = new DragEvent('dragend', {
+            bubbles: true, cancelable: true,
+            clientX: targetClientX, clientY: targetClientY,
+            dataTransfer: dt
+        });
+        source.dispatchEvent(dragEndEvent);
+        """
+        self.driver.execute_script(script, source_element, target_element)
 
     def get_ingredient_counter(self):
         counter_element = self.find_element(MainPageLocators.INGREDIENT_COUNTER)
