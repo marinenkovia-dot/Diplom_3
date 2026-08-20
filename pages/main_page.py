@@ -1,6 +1,6 @@
-from selenium.webdriver.common.action_chains import ActionChains
 import allure
 from locators.main_page_locators import MainPageLocators
+from locators.order_feed_locators import OrderFeedLocators
 from pages.base_page import BasePage
 
 class MainPage(BasePage):
@@ -92,7 +92,20 @@ class MainPage(BasePage):
         """
         self.driver.execute_script(script, source_element, target_element)
 
+    @allure.step('Получаем колличество ингредиента')
     def get_ingredient_counter(self):
         counter_element = self.find_element(MainPageLocators.INGREDIENT_COUNTER)
         return int(counter_element.text) if counter_element.text else 0
-  
+
+    @allure.step('Кликаем Оформить заказ')
+    def click_order_button(self):
+        self.click(MainPageLocators.ORDER_BUTTON)
+
+    @allure.step('Получаем номер заказа')
+    def get_order_number_from_window(self):
+        self.wait.until(lambda driver: self.find_element(OrderFeedLocators.ORDER_NUMBER).text != '9999' )
+        return self.get_text(OrderFeedLocators.ORDER_NUMBER)
+
+    @allure.step('Закрываем окно заказа')
+    def close_order_window(self):
+        self.click(OrderFeedLocators.CLOSE_BUTTON)

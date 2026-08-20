@@ -26,3 +26,7 @@ class BasePage:
 
     def find_element(self, locator):
         return self.wait.until(EC.presence_of_element_located(locator))
+
+    def get_text(self, locator):
+        element = self.find_element(locator)
+        return element.text

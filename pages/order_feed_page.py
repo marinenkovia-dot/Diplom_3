@@ -7,3 +7,6 @@ class OrderFeedPage(BasePage):
     @allure.step('Проверяем отобразилась ли страница Лента заказов')
     def check_order_feed_header(self):
         return self.element_dispalyed(OrderFeedLocators.ORDER_FEED_HEADER)
+
+    def get_total_counter(self):
+        return int(self.get_text(OrderFeedLocators.TOTAL_COUNTER))

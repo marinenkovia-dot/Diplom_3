@@ -7,6 +7,8 @@ class MainPageLocators:
     BTN_PERSONAL_CABINET = By.XPATH, "//p[text()='Личный Кабинет']" 
     # Кнопка Лента заказов
     ORDER_FEED_BUTTON = By.XPATH, "//p[contains(@class, 'AppHeader_header__linkText') and text()='Лента Заказов']"
+    # Кнопка оформления заказа
+    ORDER_BUTTON = (By.XPATH, "//button[text()='Оформить заказ']")
     
     # Кнопка Конструктор
     BTN_CONSTRUCTOR = By.XPATH, "//p[text()='Конструктор']"

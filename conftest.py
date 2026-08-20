@@ -23,3 +23,17 @@ def driver():
         driver.implicitly_wait(5)
         yield driver
         driver.quit()
+
+@pytest.fixture
+def login(driver):
+    """Фикстура для авторизации пользователя перед тестом."""
+    from pages.main_page import MainPage
+    from pages.login_page import LoginPage
+
+    main_page = MainPage(driver)
+    main_page.open()
+    main_page.click_personal_cabinet_btn()
+    login_page = LoginPage(driver)
+    login_page.login(data.TEST_EMAIL, data.TEST_PASSWORD)
+    main_page.check_container_constructor()
+    return main_page
