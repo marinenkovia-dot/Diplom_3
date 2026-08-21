@@ -91,7 +91,7 @@ class MainPage(BasePage):
         });
         source.dispatchEvent(dragEndEvent);
         """
-        self.driver.execute_script(script, source_element, target_element)
+        self.execute_script(script, source_element, target_element)
 
     @allure.step('Получаем колличество ингредиента')
     def get_ingredient_counter(self):
