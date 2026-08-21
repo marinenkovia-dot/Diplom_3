@@ -33,3 +33,7 @@ class BasePage:
 
     def find_elements(self, locator):
         return self.wait.until(EC.presence_of_all_elements_located(locator))
+
+    def click_by_js(self, locator):
+        element = self.wait.until(EC.presence_of_element_located(locator))
+        self.driver.execute_script("arguments[0].click();", element)

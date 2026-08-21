@@ -1,4 +1,5 @@
 import pytest
+import allure
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.firefox.options import Options as FirefoxOptions
@@ -6,6 +7,7 @@ import data
 
 @pytest.fixture
 def driver():
+
     browser = data.BROWSER
 
     if browser == 'Chrome':
@@ -26,7 +28,6 @@ def driver():
 
 @pytest.fixture
 def login(driver):
-    """Фикстура для авторизации пользователя перед тестом."""
     from pages.main_page import MainPage
     from pages.login_page import LoginPage
 

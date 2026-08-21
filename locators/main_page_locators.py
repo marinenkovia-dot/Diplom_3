@@ -1,7 +1,7 @@
 from selenium.webdriver.common.by import By
+from data import NAME_INGREDIENT
 
 class MainPageLocators:
-    name_ingredient = 'Флюоресцентная булка R2-D3'
 
     # Кнопка Личный кабинет
     BTN_PERSONAL_CABINET = By.XPATH, "//p[text()='Личный Кабинет']" 
@@ -12,19 +12,19 @@ class MainPageLocators:
     # Номер заказа
     ORDER_NUMBER = By.XPATH, "//h2[contains(@class, 'Modal_modal__title')]"
     # Закрытие окна заказа
-    CLOSE_BUTTON = By.XPATH, "//button[contains(@class, 'close')]"
+    ORDER_CLOSE_BUTTON = By.XPATH, "//button[contains(@class, 'close')]"
     
     # Кнопка Конструктор
     BTN_CONSTRUCTOR = By.XPATH, "//p[text()='Конструктор']"
     # Контейнер конструктора
     CONTAINER_CONSTRUCTOR = By.CSS_SELECTOR, "[class*='ingredients__menuContainer']"
     # Счётчик ингредиента
-    INGREDIENT_COUNTER = By.XPATH, f"//p[text()='{name_ingredient}']/ancestor::a[contains(@class, 'BurgerIngredient_ingredient')]//p[contains(@class, 'counter_counter__num')]"
+    INGREDIENT_COUNTER = By.XPATH, f"//p[text()='{NAME_INGREDIENT}']/ancestor::a[contains(@class, 'BurgerIngredient_ingredient')]//p[contains(@class, 'counter_counter__num')]"
     # Ингредиент
-    INGREDIENT_BUTTON = By.XPATH, f"//p[contains(@class, 'BurgerIngredient_ingredient__text') and text()='{name_ingredient}']"
+    INGREDIENT_BUTTON = By.XPATH, f"//p[contains(@class, 'BurgerIngredient_ingredient__text') and text()='{NAME_INGREDIENT}']"
 
     # Окно детали ингредиента
-    INGREDIENT_DETAIL_WINDOW = By.XPATH, f"//p[contains(@class, 'text text_type_main-medium mb-8') and text()='{name_ingredient}']"
+    INGREDIENT_DETAIL_WINDOW = By.XPATH, f"//p[contains(@class, 'text text_type_main-medium mb-8') and text()='{NAME_INGREDIENT}']"
     # Кнопка закрытия окна с деталями ингредиента
     BTN_CLOSE_INGREDIENT_DETAIL_WINDOW = By.XPATH, "//button[contains(@class, 'close')]"  
 

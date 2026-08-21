@@ -1,6 +1,6 @@
 import allure
+import time
 from locators.main_page_locators import MainPageLocators
-from locators.order_feed_locators import OrderFeedLocators
 from pages.base_page import BasePage
 
 class MainPage(BasePage):
@@ -19,7 +19,7 @@ class MainPage(BasePage):
 
     @allure.step('Кликаем на Лента заказов')
     def click_order_feed_button(self):
-        self.click(MainPageLocators.ORDER_FEED_BUTTON)
+        self.click_by_js(MainPageLocators.ORDER_FEED_BUTTON)
 
     @allure.step('Кликаем по игредиенту')
     def click_ingredient(self):
@@ -99,13 +99,13 @@ class MainPage(BasePage):
 
     @allure.step('Кликаем Оформить заказ')
     def click_order_button(self):
-        self.click(MainPageLocators.ORDER_BUTTON)
+        self.click_by_js(MainPageLocators.ORDER_BUTTON)
 
     @allure.step('Получаем номер заказа')
     def get_order_number_from_window(self):
-        self.wait.until(lambda driver: self.find_element(MainPageLocators.ORDER_NUMBER).text != '9999' )
+        self.wait.until(lambda driver: self.get_text(MainPageLocators.ORDER_NUMBER) != '9999')
         return self.get_text(MainPageLocators.ORDER_NUMBER)
 
     @allure.step('Закрываем окно заказа')
     def close_order_window(self):
-        self.click(MainPageLocators.CLOSE_BUTTON)
+        self.click_by_js(MainPageLocators.ORDER_CLOSE_BUTTON)
