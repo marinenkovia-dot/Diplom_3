@@ -1,5 +1,6 @@
 import allure
 import time
+from selenium.webdriver.support import expected_conditions as EC
 from locators.main_page_locators import MainPageLocators
 from pages.base_page import BasePage
 
@@ -103,8 +104,9 @@ class MainPage(BasePage):
 
     @allure.step('Получаем номер заказа')
     def get_order_number_from_window(self):
-        self.wait.until(lambda driver: self.get_text(MainPageLocators.ORDER_NUMBER) != '9999')
-        return self.get_text(MainPageLocators.ORDER_NUMBER)
+        order_element = self.wait.until(EC.visibility_of_element_located(MainPageLocators.ORDER_NUMBER))
+        self.wait.until(lambda driver: order_element.text != '9999')
+        return order_element.text
 
     @allure.step('Закрываем окно заказа')
     def close_order_window(self):

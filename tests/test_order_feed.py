@@ -54,4 +54,4 @@ class TestOrderFeed:
         main_page.close_order_window()
 
         main_page.click_order_feed_button()
-        assert order_feed_page.order_number_in_progress(order_number)
+        assert order_feed_page.order_number_in_progress(order_number), order_number
